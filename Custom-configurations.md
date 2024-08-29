@@ -37,7 +37,7 @@ Supporting arbitration is optional and the window may be set to zero, in which c
 
 ## Creating a config
 
-Here is an example of creating a config with the JS SDK
+Here is an example of creating a config with the JS SDK.
 
 ```ts
 // Generate a new address for the config account.
