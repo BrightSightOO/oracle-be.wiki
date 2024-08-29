@@ -33,3 +33,23 @@ When an assertion is disputed, the protocol moves to a round of voting during wh
 The arbitration window is the period of time in seconds, after voting ends, during which a nominated party (arbitrator) may override the voting result and resolve the request a different value.
 
 Supporting arbitration is optional and the window may be set to zero, in which case the request will immediately resolve when voting ends.
+
+
+## Creating a config
+
+Here is an example of creating a config with the JS SDK
+
+```ts
+// Generate a new address for the config account.
+const config = generateSigner(umi);
+
+const txBuilder = createConfigV1(umi, {
+  config,
+  authority: defaultPublicKey(), // immutable config
+  bondFeeBps: 100, // 1% fee
+  disputeWindow: 8 * 60 * 60, // 8 hours
+  votingWindow: 24 * 60 * 60, // 24 hours
+  arbitrationWindow: 0, // no arbitration window
+});
+const txSig = await txBuilder.sendAndConfirm(umi);
+```
