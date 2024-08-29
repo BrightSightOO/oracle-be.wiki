@@ -8,7 +8,7 @@ The structure of a config account can be seen in the [state/config.rs](https://g
 
 The authority for a config can modify that config, they can change the variables or set a new authority.
 
-By setting the authority to the default pubkey `11111111111111111111111111111111`, the config can be made effectively immutable.
+By setting the authority to the default address `11111111111111111111111111111111`, the config can be made effectively immutable.
 
 
 ### Bond fee
