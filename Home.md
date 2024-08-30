@@ -1,10 +1,9 @@
-Client SDKs for the optimistic oracle can be found in the repository in the [clients] directory:
-- [JavaScript (UMI)][clients-js]
-- [Rust][clients-rust]
+Optimistic Oracle `DVM2j1a1AJ9hZuEXyMxA5vusKgMR2FcKJyCf3QE5R2ge`
 
-[clients]: https://github.com/BrightSightOO/oracle-be/tree/main/clients
-[clients-js]: https://github.com/BrightSightOO/oracle-be/tree/main/clients/js
-[clients-rust]: https://github.com/BrightSightOO/oracle-be/tree/main/clients/rust
+This project contains the following clients:
+
+- [JavaScript (UMI)](https://github.com/BrightSightOO/oracle-be/tree/main/clients/js)
+- [Rust](https://github.com/BrightSightOO/oracle-be/tree/main/clients/rust)
 
 
 ## How it works
