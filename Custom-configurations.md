@@ -2,7 +2,7 @@ The protocol supports different configurations to allow for platforms to customi
 
 The structure of a config account can be seen in the [state/config.rs](https://github.com/BrightSightOO/oracle-be/blob/main/programs/oracle/src/state/config.rs) file.
 
-## Variables
+## Config variables
 
 ### Authority
 
@@ -37,9 +37,16 @@ Supporting arbitration is optional and the window may be set to zero, in which c
 
 ## Creating a config
 
-Here is an example of creating a config with the JS SDK.
+Here is an example of creating a config with the JS SDK:
 
 ```ts
+import type { Umi } from "@metaplex-foundation/umi";
+
+import { defaultPublicKey, generateSigner } from "@metaplex-foundation/umi";
+import { createConfigV1 } from "optimistic-oracle";
+
+const umi: Umi = /* umi context */;
+
 // Generate a new address for the config account.
 const config = generateSigner(umi);
 
@@ -50,6 +57,33 @@ const txBuilder = createConfigV1(umi, {
   disputeWindow: 8 * 60 * 60, // 8 hours
   votingWindow: 24 * 60 * 60, // 24 hours
   arbitrationWindow: 0, // no arbitration window
+});
+const txSig = await txBuilder.sendAndConfirm(umi);
+```
+
+## Creating a currency
+
+Each config configures the tokens that are allowed to be used for bonds and rewards, such as USDC or wrapped SOL.
+
+Here's an example of creating a currency for an existing config with the JS SDK:
+
+```ts
+import type { PublicKey, Signer, Umi } from "@metaplex-foundation/umi";
+
+import { publicKey, generateSigner } from "@metaplex-foundation/umi";
+import { bounds, createCurrencyV1 } from "optimistic-oracle";
+
+const umi: Umi = /* umi context */;
+
+const config: PublicKey = /* config address */;
+const authority: Signer = /* config authority */;
+
+const txBuilder = createCurrencyV1(umi, {
+  config,
+  authority,
+  mint: publicKey("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"), // USDC mint
+  rewardRange: bounds(1_000_000n), // minimum 1 USDC for a reward
+  bondRange: bounds(5_000_000n), // minimum 5 USDC for a bond
 });
 const txSig = await txBuilder.sendAndConfirm(umi);
 ```
