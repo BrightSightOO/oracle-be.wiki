@@ -16,8 +16,8 @@ graph TD
   C --> |No| G --> H
   
   subgraph ClaimVote
-  E[/"Disputer bond: Correct Voters + Fee"/]
-  G[/"Asserter bond: Correct Voters + Fee"/]
+  E[/"Disputer bond: Correct Voters + Protocol Fee"/]
+  G[/"Asserter bond: Correct Voters + Protocol Fee"/]
   end
   
   subgraph ClaimDispute
