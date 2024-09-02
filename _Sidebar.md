@@ -1,0 +1,1 @@
+- [GitBook](https://bright-sight.gitbook.io/optimistic-oracle)
