@@ -1,8 +1,10 @@
 ```mermaid
 ---
 title: Distribution of reward and bonds
+config:
+  flowchart:
+    wrappingWidth: 1000
 ---
-%%{init: {"flowchart": {"wrappingWidth":1000}} }%%
 graph TD
   A{{"Assertion disputed?"}}
   A -->|No| B
