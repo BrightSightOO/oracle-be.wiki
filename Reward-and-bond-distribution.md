@@ -2,6 +2,7 @@
 ---
 title: Distribution of reward and bonds
 ---
+%%{init: {"flowchart": {"wrappingWidth":1000}} }%%
 graph TD
   A{{"Assertion disputed?"}}
   A -->|No| B
@@ -16,8 +17,8 @@ graph TD
   C --> |No| G --> H
   
   subgraph ClaimVote
-  E[/"Disputer bond: voters + fee"/]
-  G[/"Asserter bond: voters + fee"/]
+  E[/"Disputer bond: correct voters + protocol fee"/]
+  G[/"Asserter bond: correct voters + protocol fee"/]
   end
   
   subgraph ClaimDispute
