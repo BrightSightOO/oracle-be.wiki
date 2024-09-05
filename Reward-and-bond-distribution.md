@@ -8,7 +8,7 @@ graph TD
   A -->|Yes| C
   
   subgraph ClaimAssertion
-  B[/"Reward: Asserter"/] --> D[/"Asserter bond: Asserter"/]
+  B[/"Reward: asserter"/] --> D[/"Asserter bond: asserter"/]
   end
   
   C{{"Asserter correct?"}}
@@ -16,11 +16,11 @@ graph TD
   C --> |No| G --> H
   
   subgraph ClaimVote
-  E[/"Disputer bond: Correct Voters + Protocol Fee"/]
-  G[/"Asserter bond: Correct Voters + Protocol Fee"/]
+  E[/"Disputer bond: voters + fee"/]
+  G[/"Asserter bond: voters + fee"/]
   end
   
   subgraph ClaimDispute
-  H[/"Reward: Disputer"/] --> I[/"Disputer bond: Disputer"/]
+  H[/"Reward: disputer"/] --> I[/"Disputer bond: disputer"/]
   end
 ```
