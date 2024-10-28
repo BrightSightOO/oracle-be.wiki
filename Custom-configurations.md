@@ -80,8 +80,8 @@ const authority: Signer = /* config authority */;
 
 const txBuilder = createCurrencyV1(umi, {
   config,
-  authority,
   mint: publicKey("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"), // USDC mint
+  authority,
   rewardRange: bounds(1_000_000n), // minimum 1 USDC for a reward
   bondRange: bounds(5_000_000n), // minimum 5 USDC for a bond
 });
